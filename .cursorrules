@@ -1,0 +1,352 @@
+# Next-Orbit Project Rules
+
+## Project Context
+This is a Next.js 16 App Router project using Bun, TypeScript, and Tailwind CSS 4.
+
+## Font System - CRITICAL
+**ALWAYS use these exact Tailwind utility classes for fonts:**
+- `font-instrument-sans` - Primary body font (default)
+- `font-playfair` - Decorative/accent font (italic gradient text)
+- `font-space-grotesk` - Labels, badges, technical text
+
+**NEVER use:**
+- `font-['Font_Name',sans-serif]` syntax
+- Manual font-family declarations
+- Any font syntax other than the utility classes above
+
+All fonts are pre-configured in `src/app/globals.css` and available globally.
+
+## Component Structure
+
+### Required Imports
+```typescript
+// For client components (forms, interactions, hooks)
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+```
+
+### File Locations
+- UI components: `src/components/ui/` (button.tsx, etc.)
+- Section components: `src/components/sections/` (hero-section.tsx, etc.)
+- Utilities: `src/lib/utils.ts`
+- Images: `public/images/`
+
+## Typography Patterns
+
+### Badge/Label
+```tsx
+<div className="px-4 py-1 rounded-full border border-[#E0E6F4] bg-white text-xs font-semibold text-[#7B82A4] tracking-[0.2em] uppercase font-space-grotesk">
+  LABEL TEXT
+</div>
+```
+
+### Section Heading
+```tsx
+<h2 className="text-[40px] sm:text-[48px] leading-[120%] tracking-[-0.02em] font-medium font-instrument-sans text-[#0F172A]">
+  Main Heading
+</h2>
+```
+
+### Gradient Accent Text
+```tsx
+<span className="text-[48px] leading-[120%] tracking-[-0.02em] italic font-playfair text-transparent bg-gradient-to-r from-[#7B5BFF] via-[#C04BFF] to-[#FC679A] bg-clip-text">
+  Accent
+</span>
+```
+
+### Body Text
+```tsx
+<p className="text-base leading-[160%] font-instrument-sans text-[#4B5165]">
+  Description text
+</p>
+```
+
+### Card Heading
+```tsx
+<h3 className="text-xl font-medium font-instrument-sans text-[#0F172A] leading-[115%]">
+  Card Title
+</h3>
+```
+
+## UI Component Usage
+
+### Button Component
+```tsx
+import { Button } from "@/components/ui/button";
+
+// Primary gradient button
+<Button size="lg">Action</Button>
+
+// Outline button
+<Button variant="outline">Secondary</Button>
+
+// Small button
+<Button size="sm">Small</Button>
+```
+
+**Available variants:** `default`, `outline`, `secondary`
+**Available sizes:** `sm`, `default`, `lg`, `icon`
+
+### Icons
+```tsx
+import { IconName } from "lucide-react";
+
+<IconName className="w-5 h-5 text-[#9CA3AF]" />
+```
+
+## Image Handling
+
+### Always use Next.js Image component
+```tsx
+import Image from "next/image";
+
+// Fill parent container
+<div className="relative w-[200px] h-[200px]">
+  <Image
+    src="/images/example.png"
+    alt="Description"
+    fill
+    className="object-contain"
+  />
+</div>
+
+// Fixed dimensions
+<Image
+  src="/images/icon.svg"
+  alt="Icon"
+  width={24}
+  height={24}
+/>
+```
+
+### Image Paths
+- Icons/SVGs: `/images/file_icon/`
+- Images/PNGs: `/images/file_img/`
+- Never use relative paths like `./` or `../`
+
+## Color System
+
+### Brand Colors (Use These)
+```tsx
+/* Primary Purple */
+bg-[#632ee5] bg-[#6C5CFF] bg-[#7B5BFF]
+
+/* Pink/Magenta */
+bg-[#EB6DF7] bg-[#F868B1] bg-[#FC679A]
+
+/* Blue */
+bg-[#3B82F6] bg-[#2e83e5]
+
+/* Text Colors */
+text-[#0F172A]  // Heading dark
+text-[#4B5165]  // Body medium
+text-[#636977]  // Body light
+text-[#9CA3AF]  // Placeholder
+
+/* Backgrounds */
+bg-white
+bg-[#F6FAFF]  // Light blue tint
+bg-[#F9FAFB]  // Light gray
+
+/* Borders */
+border-[#E5E7EB]
+border-[#E0E6F4]
+```
+
+### Gradients (Copy Exactly)
+```tsx
+/* Button/CTA gradient */
+className="bg-gradient-to-r from-[#6C5CFF] to-[#F868B1]"
+
+/* Text gradient */
+className="bg-gradient-to-r from-[#7B5BFF] via-[#C04BFF] to-[#FC679A] bg-clip-text text-transparent"
+
+/* Background gradient */
+className="bg-gradient-to-b from-[#e5f1ff] to-[#ffe5f1]"
+```
+
+## Layout Patterns
+
+### Section Container
+```tsx
+<section className="w-full py-20 px-4 bg-white">
+  <div className="max-w-6xl mx-auto">
+    {/* Content */}
+  </div>
+</section>
+```
+
+### Centered Content
+```tsx
+<div className="max-w-7xl mx-auto flex flex-col items-center gap-8 text-center">
+  {/* Content */}
+</div>
+```
+
+### Responsive Grid
+```tsx
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {/* Cards */}
+</div>
+```
+
+## Styling Rules
+
+### Border Radius Standards
+- Buttons: `rounded-2xl` (16px)
+- Cards: `rounded-[32px]` (32px)
+- Large containers: `rounded-[48px]` (48px)
+- Pills/Badges: `rounded-full`
+- Inputs: `rounded-2xl` (16px)
+
+### Shadow Patterns
+```tsx
+/* Subtle card shadow */
+shadow-[0px_4px_24px_rgba(0,0,0,0.06)]
+
+/* Medium elevation */
+shadow-[0px_8px_32px_rgba(0,0,0,0.08)]
+
+/* Prominent shadow */
+shadow-[0px_32px_64px_-12px_rgba(0,0,0,0.08)]
+```
+
+### Spacing
+- Section padding: `py-20 px-4`
+- Card padding: `p-8`
+- Small gap: `gap-2` or `gap-4`
+- Medium gap: `gap-6` or `gap-8`
+- Large gap: `gap-12` or `gap-16`
+
+## Component Template
+
+```tsx
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+
+export default function ComponentName() {
+  return (
+    <section className="w-full py-20 px-4 bg-[#F6FAFF]">
+      <div className="max-w-6xl mx-auto">
+        {/* Badge */}
+        <div className="flex justify-center mb-6">
+          <div className="px-4 py-1 rounded-full border border-[#E0E6F4] bg-white text-xs font-semibold text-[#7B82A4] tracking-[0.2em] uppercase font-space-grotesk">
+            LABEL
+          </div>
+        </div>
+
+        {/* Heading */}
+        <h2 className="text-[40px] sm:text-[48px] leading-[120%] tracking-[-0.02em] font-medium font-instrument-sans text-[#0F172A] text-center mb-4">
+          Heading with{" "}
+          <span className="italic font-playfair text-transparent bg-gradient-to-r from-[#7B5BFF] via-[#C04BFF] to-[#FC679A] bg-clip-text">
+            Accent
+          </span>
+        </h2>
+
+        {/* Description */}
+        <p className="text-base leading-[160%] font-instrument-sans text-[#4B5165] text-center max-w-2xl mx-auto mb-12">
+          Description text goes here.
+        </p>
+
+        {/* Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Card */}
+          <div className="bg-white rounded-[32px] p-8 shadow-[0px_4px_24px_rgba(0,0,0,0.06)] hover:shadow-xl transition-all">
+            <h3 className="text-xl font-medium font-instrument-sans text-[#0F172A] mb-2">
+              Card Title
+            </h3>
+            <p className="text-base leading-[160%] font-instrument-sans text-[#636977]">
+              Card description.
+            </p>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="flex justify-center mt-12">
+          <Button size="lg">Action</Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+## Critical Rules
+
+1. **ALWAYS** use `font-instrument-sans`, `font-playfair`, or `font-space-grotesk` utility classes
+2. **NEVER** use `font-['Font_Name',sans-serif]` syntax
+3. **ALWAYS** use `Image` from `next/image`, never `<img>`
+4. **ALWAYS** add `"use client"` for components with useState, useEffect, or event handlers
+5. **ALWAYS** use absolute paths with `/images/` prefix for images
+6. **ALWAYS** import Button from `@/components/ui/button`
+7. **ALWAYS** use design system colors (exact hex values)
+8. **ALWAYS** escape apostrophes with `&apos;` in JSX text
+9. **ALWAYS** include `alt` text for images
+10. **ALWAYS** use semantic HTML tags
+
+## Responsive Design
+
+```tsx
+/* Mobile-first approach */
+<div className="text-base md:text-lg lg:text-xl">
+
+/* Hide on mobile */
+<div className="hidden lg:block">
+
+/* Stack to row */
+<div className="flex flex-col lg:flex-row gap-4">
+
+/* Grid responsive */
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+```
+
+## Common Mistakes to Avoid
+
+❌ DON'T: `font-['Instrument_Sans',sans-serif]`
+✅ DO: `font-instrument-sans`
+
+❌ DON'T: `<img src="..." />`
+✅ DO: `<Image src="..." alt="..." width={} height={} />`
+
+❌ DON'T: `src="../images/icon.png"`
+✅ DO: `src="/images/icon.png"`
+
+❌ DON'T: Create custom button styles
+✅ DO: Use `<Button>` component with variants
+
+❌ DON'T: Use arbitrary colors like `bg-purple-500`
+✅ DO: Use exact hex values `bg-[#6C5CFF]`
+
+❌ DON'T: `<div style={{...}}>`
+✅ DO: Use Tailwind utility classes
+
+## Additional Libraries Available
+
+- **Radix UI**: `@radix-ui/react-label`, `@radix-ui/react-slot`
+- **Class Variance Authority**: For component variants
+- **Lucide React**: For icons
+- **Tailwind Merge**: Via `cn()` utility in `@/lib/utils`
+
+## Quality Checklist
+
+Before submitting code, verify:
+- [ ] Font classes are `font-instrument-sans`, `font-playfair`, or `font-space-grotesk`
+- [ ] Images use `next/image` component
+- [ ] Colors match design system (exact hex values)
+- [ ] Border radius follows standards
+- [ ] Responsive breakpoints included
+- [ ] `"use client"` added if needed
+- [ ] Button component imported and used correctly
+- [ ] Proper spacing and layout patterns applied
+- [ ] Alt text included for all images
+- [ ] Special characters escaped in JSX
+
+## Reference
+See `CONTEXT.md` for comprehensive design system documentation.
